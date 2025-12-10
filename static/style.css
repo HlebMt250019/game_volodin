@@ -1,0 +1,96 @@
+:root {
+  /* main font formula */
+  font-size: min(calc(100vw / 42), calc(100vh / 30));
+  --font-color: limegreen;
+  --bg-color: #131313;
+  --bg-color-secondary: #2d2d2d;
+}
+
+/* set background */
+body {
+  background-color: var(--bg-color-secondary);
+}
+
+/* console output */
+#output {
+  height: 24rem;
+  margin: 0 1rem 1rem;
+  overflow-y: auto;
+  scrollbar-color: var(--font-color) var(--bg-color);
+  scrollbar-width: thin;
+  white-space: pre-wrap;
+}
+
+/* input form */
+#input {
+  width: 100%;
+  background: var(--bg-color);
+  color: var(--font-color);
+  border: none;
+  outline: none;
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+/* box around container */
+.box {
+  width: 42rem;
+  height: 30rem;
+
+  position: fixed;
+  inset: 0px;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: auto;
+}
+
+/* container with console and input */
+.container {
+  width: 40rem;
+  height: 26rem;
+  margin: 1rem;
+  padding: 1rem 0;
+
+  border-radius: 0.5rem;
+  background-color: var(--bg-color);
+  color: var(--font-color);
+  font-family: monospace;
+}
+
+/* input */
+.input-container {
+  display: flex;
+  flex-direction: row;
+  gap: 0.25rem;
+  margin: 0 1rem;
+}
+
+/* errors highlight */
+span {
+  color: crimson;
+}
+
+/* adjust height for mobile devices */
+@media (max-width: 768px) and (max-aspect-ratio: 3/4) {
+  :root {
+    font-size: calc(100vw / 42);
+    /* calculate optimal input font size */
+    --input-font-size: calc(max(calc(100vw / 42), 16px));
+  }
+
+  /* setting font size of input to prevent zoom on form */
+  .input-container,
+  #input {
+    font-size: var(--input-font-size);
+  }
+
+  /* decrese output height on input form height*/
+  #output {
+    height: calc(22rem - var(--input-font-size));
+  }
+
+  /* disabling vertival middle aligment */
+  .box {
+    margin: 0;
+  }
+}
